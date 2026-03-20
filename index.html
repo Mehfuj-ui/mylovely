@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Only For You ANSHIKA ❤️</title>
+
+<style>
+
+/* ===== BODY ===== */
+body{
+margin:0;
+font-family:sans-serif;
+background:linear-gradient(135deg,#141e30,#243b55);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* ===== HEARTS ===== */
+.heart{
+position:fixed;
+bottom:-10px;
+color:#ff4d6d;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+/* ===== HERO ===== */
+.hero{
+padding:80px 20px;
+}
+
+h1{
+font-size:38px;
+}
+
+/* ===== BUTTON ===== */
+button{
+padding:12px 20px;
+background:#ff4d6d;
+border:none;
+color:white;
+border-radius:8px;
+cursor:pointer;
+margin:10px;
+}
+
+/* ===== CARD ===== */
+.card{
+margin:20px;
+padding:20px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+border-radius:15px;
+}
+
+/* ===== SLIDER ===== */
+.slider img{
+width:90%;
+max-width:400px;
+border-radius:12px;
+}
+
+/* ===== MESSAGE ===== */
+#typing{
+font-size:20px;
+margin-top:20px;
+min-height:60px;
+}
+
+/* ===== SECRET BOX ===== */
+.secret{
+display:none;
+margin-top:20px;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+h1{font-size:26px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Only For You ❤️</h1>
+
+<div class="hero">
+
+<p id="typing"></p>
+
+<button onclick="playMusic()">Play Music 🎵</button>
+<button onclick="showSecret()">Unlock Surprise 🔐</button>
+
+</div>
+
+<div class="card slider">
+<img id="slide" src="image1.jpg">
+</div>
+
+<div class="card">
+<p>Click anywhere for magic ✨</p>
+</div>
+
+<div class="card secret" id="secretBox">
+<h2>💌 A Message For You</h2>
+<p>
+
+I'm really sorry if I ever hurt you...  
+It was never my intention 😔  
+
+You mean a lot to me ❤️  
+More than words can explain  
+
+I just want to make things right again...  
+Because I truly love you 💖  
+
+</p>
+</div>
+
+<audio id="music">
+<source src="music.mp3">
+</audio>
+
+<script>
+
+/* ===== TYPING LOVE MESSAGE ===== */
+
+let text="I know I made mistakes... but my heart still belongs to you ❤️";
+let i=0;
+
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,50);
+}
+}
+typing();
+
+/* ===== MUSIC ===== */
+
+function playMusic(){
+document.getElementById("music").play();
+}
+
+/* ===== SLIDER ===== */
+
+let images=[
+"image1.jpg",
+"image2.jpg",
+"image3.jpg",
+"image4.jpg",
+"image5.jpg"
+];
+
+let x=0;
+
+function slider(){
+document.getElementById("slide").src=images[x];
+x=(x+1)%images.length;
+setTimeout(slider,2500);
+}
+slider();
+
+/* ===== HEARTS ===== */
+
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+}
+
+setInterval(createHeart,300);
+
+/* ===== SECRET ===== */
+
+function showSecret(){
+let pass=prompt("Enter Password ❤️");
+
+if(pass==="love"){
+document.getElementById("secretBox").style.display="block";
+}else{
+alert("Wrong Password 😢");
+}
+}
+
+/* ===== FIREWORKS EFFECT ===== */
+
+document.addEventListener("click",function(e){
+
+let spark=document.createElement("div");
+
+spark.style.position="fixed";
+spark.style.left=e.clientX+"px";
+spark.style.top=e.clientY+"px";
+spark.innerHTML="✨";
+spark.style.fontSize="20px";
+
+document.body.appendChild(spark);
+
+setTimeout(()=>spark.remove(),1000);
+
+});
+
+</script>
+
+</body>
+</html>
